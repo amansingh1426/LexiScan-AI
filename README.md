@@ -1,10 +1,20 @@
 # LexiScan AI
-**AI-Powered Contract Intelligence Platform**
 
-LexiScan AI is a Streamlit-based legal contract analyzer that uses AI/NLP techniques and rule-based legal intelligence to turn dense PDF agreements into actionable insights.
+[![CI](https://github.com/amansingh1426/LexiScan-AI/actions/workflows/ci.yml/badge.svg)](https://github.com/amansingh1426/LexiScan-AI/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+
+Find clauses in PDF contracts using regex patterns and review risk flags in Streamlit. Scores are hand-written rules, not probabilities. InLegalBERT loading is opt-in and does not drive extraction.
+
+```mermaid
+flowchart TD
+    PDF --> Text
+    Text --> Rules[Clause rules]
+    Rules --> Review[Risk flags and review]
+```
+
+[Verification guide](docs/verification.md) · [Model card](docs/MODEL_CARD.md)
 
 ## Why This Project Matters
-- Accelerates legal review by surfacing high-risk clauses in seconds.
+- Accelerates legal review by surfacing high-risk clauses for manual inspection.
 - Improves contract readability with plain-English explanations for non-legal users.
 - Supports faster, data-informed decisions with risk scoring and comparative analysis.
 - Demonstrates practical AI application in a real business workflow: document intelligence.
@@ -18,7 +28,7 @@ LexiScan AI combines **NLP-driven legal text processing** with an interactive St
 - **Assesses** clause-level risk as `high`, `medium`, or `low`.
 - **Translates** legal language into plain English for faster understanding.
 - **Flags** potential red flags and **recommends** safer negotiation points.
-- **Calculates** a contract safety/confidence score with visual indicators.
+- **Calculates** a contract heuristic risk score with visual indicators.
 - **Suggests** alternative clause wording for risky provisions.
 - **Enables** basic Q&A through a chat-with-document interface.
 - **Compares** multiple contracts through bulk analysis.
@@ -26,7 +36,7 @@ LexiScan AI combines **NLP-driven legal text processing** with an interactive St
 ## Tech Stack
 - Python
 - Streamlit
-- PyPDF2
+- pypdf
 - Hugging Face Transformers (InLegalBERT)
 - PyTorch
 - Pandas
@@ -45,8 +55,8 @@ LexiScan AI combines **NLP-driven legal text processing** with an interactive St
 ### Checklist
 ![Checklist](./assets/checklist.png)
 
-### Confidence Score
-![Confidence Score](./assets/confidence-score.png)
+### Heuristic Score
+![Heuristic Score](./assets/confidence-score.png)
 
 ### Chat
 ![Chat Interface](./assets/chat.png)
@@ -58,6 +68,10 @@ LexiScan AI combines **NLP-driven legal text processing** with an interactive St
 ![System Architecture](./assets/architecture.png)
 
 ## Installation
+
+Use Python 3.12 for the tested dependency set.
+
+The default UI needs no downloaded weights. To experiment with model loading, install `requirements-model.txt` and set `LOAD_LEGAL_MODEL=1` before launching. This mode does not change clause predictions.
 1. Clone the repository.
 2. Move into the project folder.
 3. Create and activate a virtual environment.
@@ -65,8 +79,8 @@ LexiScan AI combines **NLP-driven legal text processing** with an interactive St
 5. Run the Streamlit app.
 
 ```bash
-git clone <your-repo-url>
-cd "LexiScan AI"
+git clone https://github.com/amansingh1426/LexiScan-AI.git
+cd LexiScan-AI
 python -m venv .venv
 ```
 
@@ -93,7 +107,7 @@ streamlit run app.py
    - Plain Language
    - Red Flags
    - Checklist
-   - Confidence Score
+   - Heuristic Score
    - Alternatives
 4. Use **Chat with Document** for quick clause questions.
 5. Use **Bulk Analysis** to compare multiple contracts.
@@ -112,7 +126,7 @@ LexiScan AI/
 - Improve OCR support for scanned/image-based contracts.
 - Add authentication and role-based dashboards for team workflows.
 - Export analysis reports to PDF/Docx for legal operations.
-- Add automated tests and CI/CD for production readiness.
+- Benchmark extraction on independently annotated contracts.
 
 ## Contributing
 Contributions are welcome.
@@ -122,8 +136,9 @@ Contributions are welcome.
 3. Commit clear, focused changes.
 4. Open a pull request describing impact and testing.
 
-## License
-This project is currently unlicensed. Add a `LICENSE` file (recommended: MIT) before open-source distribution.
-
 ## Disclaimer
 LexiScan AI is an assistive analysis tool and does not constitute legal advice.
+
+## License and contact
+
+[MIT](LICENSE) for original code. External models, data and media retain their own terms. [Aman Kumar Singh](https://github.com/amansingh1426) · [Report an issue](https://github.com/amansingh1426/LexiScan-AI/issues)
