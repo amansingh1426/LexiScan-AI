@@ -68,6 +68,8 @@ LexiScan AI combines **NLP-driven legal text processing** with an interactive St
 ![System Architecture](./assets/architecture.png)
 
 ## Installation
+
+The default UI needs no downloaded weights. To experiment with model loading, install `requirements-model.txt` and set `LOAD_LEGAL_MODEL=1` before launching. This mode does not change clause predictions.
 1. Clone the repository.
 2. Move into the project folder.
 3. Create and activate a virtual environment.
@@ -122,7 +124,7 @@ LexiScan AI/
 - Improve OCR support for scanned/image-based contracts.
 - Add authentication and role-based dashboards for team workflows.
 - Export analysis reports to PDF/Docx for legal operations.
-- Add automated tests and CI/CD for production readiness.
+- Benchmark extraction on independently annotated contracts.
 
 ## Contributing
 Contributions are welcome.

@@ -4,9 +4,7 @@ import pandas as pd
 import numpy as np
 from io import BytesIO
 import re
-import openai
-from transformers import pipeline, AutoTokenizer, AutoModelForPreTraining
-import torch
+import os
 from datetime import datetime
 import json
 import plotly.express as px
@@ -82,14 +80,14 @@ from src.rules import ClauseRules
 class ContractAnalyzer(ClauseRules):
     def __init__(self):
         self.tokenizer = self.legal_model = self.legal_pipeline = None
-        if __import__("os").getenv("LOAD_LEGAL_MODEL") == "1":
+        if os.getenv("LOAD_LEGAL_MODEL") == "1":
             self.setup_models()
         self.load_benchmarks()
     
     def setup_models(self):
         """Initialize InLegalBERT and other models"""
         try:
-            # Load InLegalBERT for legal text analysis
+            from transformers import pipeline, AutoTokenizer, AutoModelForPreTraining
             st.info("Loading InLegalBERT model...")
             self.tokenizer = AutoTokenizer.from_pretrained("law-ai/InLegalBERT")
             self.legal_model = AutoModelForPreTraining.from_pretrained("law-ai/InLegalBERT")
@@ -250,6 +248,7 @@ class ContractAnalyzer(ClauseRules):
         
         try:
             inputs = self.tokenizer(text, return_tensors="pt", max_length=512, truncation=True)
+            import torch
             with torch.no_grad():
                 outputs = self.legal_model(**inputs)
             return outputs.last_hidden_state.mean(dim=1).numpy()
