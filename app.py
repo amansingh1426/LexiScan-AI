@@ -1,5 +1,5 @@
 ﻿import streamlit as st
-import PyPDF2
+import pypdf
 import pandas as pd
 import numpy as np
 from io import BytesIO
@@ -198,7 +198,7 @@ class ContractAnalyzer(ClauseRules):
     def extract_text_from_pdf(self, pdf_file) -> str:
         """Extract text from uploaded PDF"""
         try:
-            pdf_reader = PyPDF2.PdfReader(pdf_file)
+            pdf_reader = pypdf.PdfReader(pdf_file)
             text = ""
             for page in pdf_reader.pages:
                 text += page.extract_text() + "\n"
@@ -1046,7 +1046,7 @@ def show_confidence_score(clauses):
     ))
     
     fig.update_layout(height=300)
-    st.plotly_chart(fig, use_container_width=True)
+    st.plotly_chart(fig, width="stretch")
     
     # Score details
     col1, col2, col3, col4 = st.columns(4)
@@ -1204,7 +1204,7 @@ def show_bulk_analysis():
                                "Poor": "#F44336"
                            })
                 fig.update_layout(xaxis_tickangle=-45)
-                st.plotly_chart(fig, use_container_width=True)
+                st.plotly_chart(fig, width="stretch")
                 
                 # Summary statistics
                 col1, col2, col3 = st.columns(3)

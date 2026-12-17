@@ -36,7 +36,7 @@ LexiScan AI combines **NLP-driven legal text processing** with an interactive St
 ## Tech Stack
 - Python
 - Streamlit
-- PyPDF2
+- pypdf
 - Hugging Face Transformers (InLegalBERT)
 - PyTorch
 - Pandas
@@ -68,6 +68,8 @@ LexiScan AI combines **NLP-driven legal text processing** with an interactive St
 ![System Architecture](./assets/architecture.png)
 
 ## Installation
+
+Use Python 3.12 for the tested dependency set.
 
 The default UI needs no downloaded weights. To experiment with model loading, install `requirements-model.txt` and set `LOAD_LEGAL_MODEL=1` before launching. This mode does not change clause predictions.
 1. Clone the repository.
